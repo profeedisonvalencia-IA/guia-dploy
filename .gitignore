@@ -1,0 +1,19 @@
+# =============================================================================
+# ARCHIVO: .gitignore
+# PROPÓSITO: Le dice a Git qué archivos NO debe subir a tu repositorio público.
+# =============================================================================
+
+# Archivo local que generan nuestros scripts con tu URL para tenerla a mano
+MI-URL-PUBLICA.txt
+
+# Archivos ocultos del sistema operativo (macOS y Windows)
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Carpetas de editores de código
+.vscode/
+.idea/
+
+# Logs temporales
+*.log

@@ -1,0 +1,738 @@
+<!DOCTYPE html>
+<!--
+  =============================================================================
+  ARCHIVO: index.html
+  PROPÓSITO: Página web pedagógica e interactiva que explica qué es hacer
+             "deploy" (despliegue) en infraestructura gratuita y cómo obtener
+             tu propia URL pública para ver y compartir tu proyecto.
+
+  GUÍA PARA NOVATOS SOBRE HTML:
+  - <!DOCTYPE html> le dice al navegador que este documento usa HTML5 moderno.
+  - El archivo PRINCIPAL de cualquier sitio estático DEBE llamarse "index.html"
+    y estar en la raíz de la carpeta. Así los servidores saben qué página
+    mostrar automáticamente cuando alguien abre tu URL.
+  =============================================================================
+-->
+<html lang="es">
+<head>
+  <!-- Codificación UTF-8: permite usar tildes (á, é, í, ó, ú), ñ y emojis sin errores -->
+  <meta charset="UTF-8">
+
+  <!-- Viewport: hace que la página se adapte bien a celulares, tablets y computadoras -->
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <!-- Descripción breve: aparece en Google y al compartir el enlace en WhatsApp/redes -->
+  <meta name="description" content="Guía visual e interactiva para aprender a publicar (hacer deploy) tu página web gratis y obtener tu URL pública.">
+
+  <!-- Título que aparece en la pestaña del navegador -->
+  <title>Aprende a hacer Deploy Gratis — De tu PC a una URL Pública</title>
+
+  <!--
+    <link rel="stylesheet"> conecta este HTML con nuestra hoja de estilos (styles.css).
+    Usamos una ruta relativa "./styles.css" (sin "/" al inicio) para que funcione
+    tanto en tu computadora como en GitHub Pages dentro de una subcarpeta.
+  -->
+  <link rel="stylesheet" href="./styles.css">
+
+  <!--
+    <script defer> carga nuestro JavaScript (app.js).
+    El atributo "defer" es clave: descarga el archivo en paralelo pero espera a que
+    todo el HTML termine de leerse antes de ejecutarlo, evitando errores de elementos no encontrados.
+  -->
+  <script src="./app.js" defer></script>
+</head>
+<body>
+  <!-- Enlace oculto de accesibilidad: permite a usuarios de teclado saltar directo al contenido -->
+  <a class="skip-link" href="#contenido-principal">Saltar al contenido principal</a>
+
+  <!--
+    BANNER DE URL EN VIVO (oculto por defecto; JavaScript lo activa automáticamente
+    cuando esta página ya está publicada en internet con http:// o https://)
+  -->
+  <div id="live-url-banner" class="live-banner" hidden role="status" aria-live="polite">
+    <div class="container live-banner-inner">
+      <div class="live-banner-text">
+        <span class="pulse-dot" aria-hidden="true"></span>
+        <span><strong>¡Tu sitio ya está en vivo!</strong> Tu URL pública es:</span>
+        <code id="live-current-url" class="url-pill"></code>
+      </div>
+      <div class="live-banner-actions">
+        <button type="button" id="copy-live-url-btn" class="btn btn-sm btn-light">Copiar URL</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- =========================================================================
+       BARRA DE NAVEGACIÓN SUPERIOR (<header>)
+       Contiene el logo educativo, enlaces rápidos a cada lección y el botón
+       para cambiar entre modo claro y modo oscuro.
+       ========================================================================= -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="#inicio" class="brand" aria-label="Inicio de la guía de Deploy Gratis">
+        <span class="brand-icon" aria-hidden="true">🚀</span>
+        <span class="brand-text">DeployGratis<span class="brand-accent">.edu</span></span>
+      </a>
+
+      <!-- Navegación principal (<nav>) con etiqueta accesible -->
+      <nav class="main-nav" aria-label="Secciones de aprendizaje">
+        <a href="#que-es">¿Qué es?</a>
+        <a href="#simulador">Simulador</a>
+        <a href="#plataformas">Opciones Gratis</a>
+        <a href="#generador-url">Tu URL</a>
+        <a href="#scripts">Scripts</a>
+        <a href="#checklist">Checklist</a>
+        <a href="#quiz">Quiz</a>
+      </nav>
+
+      <!-- Botón para alternar tema claro / oscuro -->
+      <button
+        type="button"
+        id="theme-toggle"
+        class="btn-icon"
+        aria-label="Cambiar entre modo claro y modo oscuro"
+        title="Cambiar tema">
+        <span id="theme-icon" aria-hidden="true">🌙</span>
+      </button>
+    </div>
+  </header>
+
+  <!-- =========================================================================
+       CONTENIDO PRINCIPAL (<main>)
+       Cada bloque temático usa una etiqueta semántica <section> con un "id"
+       para poder navegar hacia ella desde el menú superior.
+       ========================================================================= -->
+  <main id="contenido-principal">
+
+    <!-- 1. SECCIÓN HERO (PORTADA) -->
+    <section id="inicio" class="hero">
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <span class="badge">Curso interactivo para principiantes · 100% gratuito</span>
+          <h1>De tu computadora a una <span class="highlight">URL pública</span> en minutos</h1>
+          <p class="lead">
+            Aprende qué significa hacer <strong>deploy</strong> (despliegue), cómo funciona internet detrás de escena
+            y publica tu primer proyecto web gratis para compartirlo con cualquier persona en el mundo.
+          </p>
+
+          <div class="hero-actions">
+            <a href="#simulador" class="btn btn-primary">Probar el simulador visual</a>
+            <a href="#generador-url" class="btn btn-secondary">Generar mi futura URL</a>
+          </div>
+
+          <!-- Indicadores rápidos para dar contexto inmediato al estudiante -->
+          <dl class="hero-stats">
+            <div>
+              <dt>Costo total</dt>
+              <dd>$0 USD</dd>
+            </div>
+            <div>
+              <dt>Tarjeta de crédito</dt>
+              <dd>No requerida</dd>
+            </div>
+            <div>
+              <dt>Tiempo estimado</dt>
+              <dd>5 – 10 min</dd>
+            </div>
+          </dl>
+        </div>
+
+        <!-- Tarjeta visual: Analogía "Local vs. En Vivo" -->
+        <aside class="hero-card" aria-label="Comparación entre archivo local y sitio publicado">
+          <div class="browser-mockup">
+            <div class="browser-bar">
+              <span class="dot dot-red"></span>
+              <span class="dot dot-yellow"></span>
+              <span class="dot dot-green"></span>
+              <span class="browser-address" id="hero-address-preview">file:///C:/mi-proyecto/index.html</span>
+            </div>
+            <div class="browser-body">
+              <div class="compare-pill compare-local">
+                <strong>🏠 En tu PC (Local)</strong>
+                <p>Solo tú puedes verlo. Si apagas tu equipo o envías la ruta <code>C:\...</code>, nadie más podrá abrirlo.</p>
+              </div>
+              <div class="compare-arrow" aria-hidden="true">⬇️ Hacer Deploy ⬇️</div>
+              <div class="compare-pill compare-live">
+                <strong>🌍 En Internet (Público)</strong>
+                <p>Vive en un servidor encendido 24/7 con candado <code>HTTPS</code>. ¡Cualquiera con el enlace puede entrar!</p>
+              </div>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- 2. SECCIÓN: ¿QUÉ ES HACER DEPLOY? (CONCEPTOS CLAVE) -->
+    <section id="que-es" class="section">
+      <div class="container">
+        <div class="section-header">
+          <span class="step-tag">Lección 1</span>
+          <h2>¿Qué es hacer "Deploy" y por qué puede ser gratis?</h2>
+          <p>
+            Imagina que tu computadora es tu <strong>cocina privada</strong> donde preparas una receta (tu código HTML, CSS y JS).
+            Hacer <strong>deploy</strong> es llevar ese plato a un <strong>restaurante abierto al público</strong> (un servidor en la nube)
+            y darles a todos la dirección exacta (tu <strong>URL</strong>).
+          </p>
+        </div>
+
+        <!-- Grid de 4 tarjetas explicativas -->
+        <div class="cards-grid cards-4">
+          <article class="card">
+            <div class="card-icon" aria-hidden="true">📁</div>
+            <h3>1. Sitio Estático</h3>
+            <p>
+              Esta página usa solo <code>HTML</code>, <code>CSS</code> y <code>JavaScript</code>. No necesita una base de datos pesada:
+              el servidor solo entrega archivos al navegador. ¡Por eso muchas plataformas lo alojan gratis!
+            </p>
+          </article>
+
+          <article class="card">
+            <div class="card-icon" aria-hidden="true">🐙</div>
+            <h3>2. Repositorio (Git)</h3>
+            <p>
+              <strong>Git</strong> guarda el historial de cambios de tu proyecto (como "puntos de guardado" en un videojuego).
+              <strong>GitHub</strong> es la nube donde guardas ese repositorio.
+            </p>
+          </article>
+
+          <article class="card">
+            <div class="card-icon" aria-hidden="true">☁️</div>
+            <h3>3. Hosting + CDN</h3>
+            <p>
+              El <strong>Hosting</strong> guarda tus archivos en computadoras encendidas las 24 horas. Una <strong>CDN</strong>
+              copia esos archivos cerca de tus visitantes para que carguen rápido en cualquier país.
+            </p>
+          </article>
+
+          <article class="card">
+            <div class="card-icon" aria-hidden="true">🔒</div>
+            <h3>4. URL y HTTPS</h3>
+            <p>
+              Recibes una dirección pública (ej. <code>usuario.github.io/proyecto</code>) con certificado <strong>SSL/HTTPS</strong>
+              gratis, que muestra el candado de seguridad en el navegador.
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. SECCIÓN: SIMULADOR INTERACTIVO DEL VIAJE DEL CÓDIGO -->
+    <section id="simulador" class="section section-alt">
+      <div class="container">
+        <div class="section-header">
+          <span class="step-tag">Lección 2 · Interactivo</span>
+          <h2>El viaje de tu código: paso a paso</h2>
+          <p>
+            Haz clic en cada etapa o pulsa <strong>"Simular Deploy completo"</strong> para ver exactamente
+            qué pasa desde que guardas un archivo hasta que aparece tu dirección web en internet.
+          </p>
+        </div>
+
+        <div class="simulator-box">
+          <!-- Controles del simulador -->
+          <div class="simulator-controls">
+            <button type="button" id="sim-play-btn" class="btn btn-primary">▶ Simular Deploy completo</button>
+            <button type="button" id="sim-reset-btn" class="btn btn-secondary">↺ Reiniciar</button>
+            <span id="sim-status" class="sim-status" aria-live="polite">Listo para comenzar</span>
+          </div>
+
+          <!-- Pasos visuales del pipeline -->
+          <ol class="pipeline" aria-label="Etapas del despliegue">
+            <li class="pipeline-step is-active" data-step="0">
+              <button type="button" class="pipeline-btn" aria-current="step">
+                <span class="pipeline-num">1</span>
+                <span class="pipeline-emoji" aria-hidden="true">💻</span>
+                <strong>Tu PC</strong>
+                <small>Editas archivos</small>
+              </button>
+            </li>
+            <li class="pipeline-step" data-step="1">
+              <button type="button" class="pipeline-btn">
+                <span class="pipeline-num">2</span>
+                <span class="pipeline-emoji" aria-hidden="true">📦</span>
+                <strong>Git Commit</strong>
+                <small>Empaquetas cambios</small>
+              </button>
+            </li>
+            <li class="pipeline-step" data-step="2">
+              <button type="button" class="pipeline-btn">
+                <span class="pipeline-num">3</span>
+                <span class="pipeline-emoji" aria-hidden="true">☁️</span>
+                <strong>Git Push</strong>
+                <small>Subes a GitHub</small>
+              </button>
+            </li>
+            <li class="pipeline-step" data-step="3">
+              <button type="button" class="pipeline-btn">
+                <span class="pipeline-num">4</span>
+                <span class="pipeline-emoji" aria-hidden="true">⚙️</span>
+                <strong>Build &amp; CDN</strong>
+                <small>Se publica gratis</small>
+              </button>
+            </li>
+            <li class="pipeline-step" data-step="4">
+              <button type="button" class="pipeline-btn">
+                <span class="pipeline-num">5</span>
+                <span class="pipeline-emoji" aria-hidden="true">🎉</span>
+                <strong>URL Lista</strong>
+                <small>Visible al mundo</small>
+              </button>
+            </li>
+          </ol>
+
+          <!-- Panel de detalle pedagógico + consola simulada -->
+          <div class="simulator-detail-grid">
+            <div class="sim-explanation" aria-live="polite">
+              <h3 id="sim-title">Paso 1: Creas tus archivos en tu computadora</h3>
+              <p id="sim-desc">
+                Tienes tu carpeta con <code>index.html</code>, <code>styles.css</code> y <code>app.js</code>.
+                Puedes probarlos localmente haciendo doble clic en <code>index.html</code>, pero todavía solo existen en tu disco duro.
+              </p>
+              <div class="sim-tip">
+                <strong>💡 Dato para novatos:</strong>
+                <span id="sim-tip-text">Siempre mantén el archivo principal llamado exactamente <code>index.html</code> en minúsculas.</span>
+              </div>
+            </div>
+
+            <!-- Terminal simulada que muestra qué comandos se ejecutan en cada etapa -->
+            <div class="terminal-window" aria-label="Simulación de terminal de comandos">
+              <div class="terminal-header">
+                <span class="dot dot-red"></span>
+                <span class="dot dot-yellow"></span>
+                <span class="dot dot-green"></span>
+                <span class="terminal-title">terminal — vista educativa</span>
+              </div>
+              <pre id="sim-terminal" class="terminal-body"><code>$ ls
+index.html   styles.css   app.js   GUIA-DEPLOY.md
+# Archivos listos en tu carpeta local.</code></pre>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. SECCIÓN: COMPARATIVA DE INFRAESTRUCTURAS GRATUITAS -->
+    <section id="plataformas" class="section">
+      <div class="container">
+        <div class="section-header">
+          <span class="step-tag">Lección 3</span>
+          <h2>¿Dónde puedes publicar gratis? Comparativa</h2>
+          <p>
+            Todas estas plataformas tienen planes gratuitos reales y seguros para proyectos personales, tareas y portafolios.
+            Usa los filtros para elegir la que mejor se adapte a ti.
+          </p>
+        </div>
+
+        <!-- Filtro interactivo de recomendación -->
+        <div class="filter-bar" role="group" aria-label="Filtrar plataformas por objetivo">
+          <button type="button" class="filter-chip is-selected" data-filter="all">Ver todas</button>
+          <button type="button" class="filter-chip" data-filter="no-code">Sin instalar nada (arrastrar carpeta)</button>
+          <button type="button" class="filter-chip" data-filter="git">Con Git y scripts (recomendado)</button>
+          <button type="button" class="filter-chip" data-filter="unlimited">Más tráfico mensual gratis</button>
+        </div>
+
+        <!-- Contenedor responsive para tablas: permite desplazamiento horizontal suave en pantallas pequeñas -->
+        <div class="table-wrap" tabindex="0" aria-label="Tabla comparativa de servicios gratuitos de hosting">
+          <table class="compare-table">
+            <thead>
+              <tr>
+                <th scope="col">Plataforma</th>
+                <th scope="col">Formato de URL gratis</th>
+                <th scope="col">Nivel para novatos</th>
+                <th scope="col">Plan gratuito incluye</th>
+                <th scope="col">Ideal para...</th>
+              </tr>
+            </thead>
+            <tbody id="platforms-tbody">
+              <tr data-tags="git">
+                <td>
+                  <strong>GitHub Pages</strong>
+                  <span class="tag tag-recommended">Usado en nuestros scripts</span>
+                </td>
+                <td><code>usuario.github.io/proyecto</code></td>
+                <td>⭐ Muy fácil</td>
+                <td>Sitios estáticos ilimitados, HTTPS gratis, 100 GB/mes de transferencia aprox.</td>
+                <td>Aprender Git, tareas universitarias y portafolio profesional.</td>
+              </tr>
+              <tr data-tags="no-code git">
+                <td>
+                  <strong>Netlify (y Netlify Drop)</strong>
+                  <span class="tag tag-fast">30 segundos</span>
+                </td>
+                <td><code>mi-sitio.netlify.app</code></td>
+                <td>⭐ Ultra fácil</td>
+                <td>Arrastrar y soltar carpeta sin Git, HTTPS gratis, 100 GB/mes.</td>
+                <td>Publicar hoy mismo sin usar la terminal ni instalar herramientas.</td>
+              </tr>
+              <tr data-tags="git">
+                <td>
+                  <strong>Vercel</strong>
+                </td>
+                <td><code>mi-sitio.vercel.app</code></td>
+                <td>⭐⭐ Fácil</td>
+                <td>Deploy automático al hacer push, vistas previas por rama, HTTPS gratis.</td>
+                <td>Proyectos web modernos (HTML, React, Next.js, Vite).</td>
+              </tr>
+              <tr data-tags="no-code git unlimited">
+                <td>
+                  <strong>Cloudflare Pages</strong>
+                </td>
+                <td><code>mi-sitio.pages.dev</code></td>
+                <td>⭐⭐ Fácil</td>
+                <td>Ancho de banda ilimitado, red global ultrarrápida, subida directa o por Git.</td>
+                <td>Sitios con muchas visitas o imágenes pesadas sin preocuparse por el límite.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. SECCIÓN: GENERADOR INTERACTIVO DE TU FUTURA URL Y ANATOMÍA -->
+    <section id="generador-url" class="section section-alt">
+      <div class="container">
+        <div class="section-header">
+          <span class="step-tag">Lección 4 · Practica aquí</span>
+          <h2>Previsualiza tu dirección URL y cómo compartirla</h2>
+          <p>
+            Escribe tu nombre de usuario de GitHub (o inventa uno de prueba) y el nombre de tu carpeta/repositorio.
+            Verás al instante qué URL tendrás y qué significa cada parte de ella.
+          </p>
+        </div>
+
+        <div class="url-lab">
+          <!-- Formulario controlado por JS (no recarga la página) -->
+          <form id="url-form" class="url-form" novalidate>
+            <div class="form-row">
+              <div class="form-group">
+                <label for="input-username">Tu usuario de GitHub</label>
+                <input
+                  type="text"
+                  id="input-username"
+                  name="username"
+                  value="tu-usuario"
+                  placeholder="ej. maria-dev"
+                  autocomplete="off"
+                  maxlength="39"
+                >
+                <small class="form-help">Solo letras, números y guiones (sin espacios ni tildes).</small>
+              </div>
+
+              <div class="form-group">
+                <label for="input-repo">Nombre del repositorio (proyecto)</label>
+                <input
+                  type="text"
+                  id="input-repo"
+                  name="repo"
+                  value="mi-guia-deploy"
+                  placeholder="ej. mi-primer-sitio"
+                  autocomplete="off"
+                  maxlength="60"
+                >
+                <small class="form-help">Será la última parte de tu dirección web.</small>
+              </div>
+            </div>
+          </form>
+
+          <!-- Resultado: Anatomía visual de la URL con colores explicativos -->
+          <div class="url-result-card">
+            <div class="url-anatomy-label">Tu futura dirección URL en GitHub Pages:</div>
+
+            <div class="url-anatomy" aria-live="polite">
+              <span class="url-part part-protocol" title="Protocolo seguro cifrado">https://</span><span class="url-part part-user" id="anatomy-user">tu-usuario</span><span class="url-part part-domain">.github.io/</span><span class="url-part part-repo" id="anatomy-repo">mi-guia-deploy</span><span class="url-part part-slash">/</span>
+            </div>
+
+            <!-- Leyenda de cada parte de la URL -->
+            <ul class="anatomy-legend">
+              <li><span class="swatch swatch-protocol"></span><strong>https://</strong> — Conexión cifrada y segura (candado gratis).</li>
+              <li><span class="swatch swatch-user"></span><strong>Subdominio</strong> — Identifica tu cuenta de GitHub.</li>
+              <li><span class="swatch swatch-domain"></span><strong>github.io</strong> — Dominio gratuito que ofrece GitHub Pages.</li>
+              <li><span class="swatch swatch-repo"></span><strong>Ruta del proyecto</strong> — Carpeta donde vive tu <code>index.html</code>.</li>
+            </ul>
+
+            <!-- Acciones para copiar la URL o un mensaje listo para compartir -->
+            <div class="url-actions">
+              <button type="button" id="copy-generated-url" class="btn btn-primary">📋 Copiar mi URL</button>
+              <button type="button" id="copy-share-msg" class="btn btn-secondary">💬 Copiar mensaje para compartir</button>
+              <span id="copy-feedback" class="copy-feedback" role="status" aria-live="polite"></span>
+            </div>
+
+            <!-- Comando rápido personalizado con los datos ingresados -->
+            <div class="mini-command-box">
+              <div class="mini-command-header">
+                <span>Comando Git equivalente para conectar tu proyecto:</span>
+                <button type="button" id="copy-git-remote" class="btn btn-xs btn-secondary">Copiar comando</button>
+              </div>
+              <pre><code id="generated-git-cmd">git remote add origin https://github.com/tu-usuario/mi-guia-deploy.git</code></pre>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. SECCIÓN: SCRIPTS LISTOS PARA WINDOWS Y LINUX -->
+    <section id="scripts" class="section">
+      <div class="container">
+        <div class="section-header">
+          <span class="step-tag">Lección 5 · Automatización</span>
+          <h2>Usa nuestros scripts listos según tu sistema operativo</h2>
+          <p>
+            Este proyecto incluye scripts comentados línea por línea dentro de la carpeta <code>scripts/</code>
+            para probar en local o subir tu proyecto a GitHub Pages y mostrarte tu URL lista para compartir.
+          </p>
+        </div>
+
+        <!-- Pestañas accesibles (Tabs) para elegir sistema operativo -->
+        <div class="tabs-container">
+          <div class="tabs-list" role="tablist" aria-label="Elegir sistema operativo">
+            <button type="button" class="tab-btn is-active" role="tab" id="tab-bat" aria-selected="true" aria-controls="panel-bat">
+              🪟 Windows (.bat)
+            </button>
+            <button type="button" class="tab-btn" role="tab" id="tab-ps1" aria-selected="false" aria-controls="panel-ps1">
+              💙 Windows PowerShell (.ps1)
+            </button>
+            <button type="button" class="tab-btn" role="tab" id="tab-sh" aria-selected="false" aria-controls="panel-sh">
+              🐧 Linux / macOS (.sh)
+            </button>
+          </div>
+
+          <!-- Panel 1: Windows BAT -->
+          <div class="tab-panel is-active" role="tabpanel" id="panel-bat" aria-labelledby="tab-bat">
+            <h3>Windows Clásico — <code>scripts/deploy.bat</code></h3>
+            <p>
+              Ideal si eres novato en Windows: puedes hacer <strong>doble clic</strong> sobre el archivo
+              <code>scripts\deploy.bat</code> o ejecutarlo desde el Símbolo del Sistema (CMD):
+            </p>
+            <div class="code-copy-block">
+              <pre><code id="cmd-bat">scripts\deploy.bat</code></pre>
+              <button type="button" class="btn btn-xs btn-primary copy-code-btn" data-target="cmd-bat">Copiar</button>
+            </div>
+            <ul class="bullet-list">
+              <li>Verifica si tienes <code>Git</code> instalado y te guía si te falta.</li>
+              <li>Te permite elegir entre <strong>Vista previa local</strong> o <strong>Publicar en GitHub Pages</strong>.</li>
+              <li>Al terminar, muestra tu URL pública, la guarda en <code>MI-URL-PUBLICA.txt</code> y la copia al portapapeles.</li>
+            </ul>
+          </div>
+
+          <!-- Panel 2: Windows PowerShell -->
+          <div class="tab-panel" role="tabpanel" id="panel-ps1" aria-labelledby="tab-ps1" hidden>
+            <h3>Windows PowerShell — <code>scripts/deploy.ps1</code></h3>
+            <p>
+              PowerShell es la terminal moderna de Windows (con colores y mejor manejo de texto).
+              Abre PowerShell en la carpeta del proyecto y ejecuta:
+            </p>
+            <div class="code-copy-block">
+              <pre><code id="cmd-ps1">powershell -ExecutionPolicy Bypass -File .\scripts\deploy.ps1</code></pre>
+              <button type="button" class="btn btn-xs btn-primary copy-code-btn" data-target="cmd-ps1">Copiar</button>
+            </div>
+            <ul class="bullet-list">
+              <li>El parámetro <code>-ExecutionPolicy Bypass</code> evita que Windows bloquee tu script local de forma segura.</li>
+              <li>Detecta automáticamente si ya configuraste tu repositorio en GitHub.</li>
+              <li>Copia la URL final con <code>Set-Clipboard</code> y te pregunta si deseas abrirla en tu navegador.</li>
+            </ul>
+          </div>
+
+          <!-- Panel 3: Linux / macOS SH -->
+          <div class="tab-panel" role="tabpanel" id="panel-sh" aria-labelledby="tab-sh" hidden>
+            <h3>Linux y macOS — <code>scripts/deploy.sh</code></h3>
+            <p>
+              Abre tu terminal en la carpeta raíz del proyecto, dale permiso de ejecución la primera vez y córrelo:
+            </p>
+            <div class="code-copy-block">
+              <pre><code id="cmd-sh">chmod +x scripts/deploy.sh &amp;&amp; ./scripts/deploy.sh</code></pre>
+              <button type="button" class="btn btn-xs btn-primary copy-code-btn" data-target="cmd-sh">Copiar</button>
+            </div>
+            <ul class="bullet-list">
+              <li><code>chmod +x</code> le da permiso al archivo para ejecutarse como programa (solo es necesario una vez).</li>
+              <li>Si tienes instalado GitHub CLI (<code>gh</code>), puede crear el repositorio y activar GitHub Pages por ti.</li>
+              <li>Imprime tu URL final resaltada, la guarda en <code>MI-URL-PUBLICA.txt</code> y la copia si tienes <code>xclip</code>, <code>wl-copy</code> o <code>pbcopy</code>.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7. SECCIÓN: CHECKLIST INTERACTIVO (GUARDA PROGRESO EN LOCALSTORAGE) -->
+    <section id="checklist" class="section section-alt">
+      <div class="container">
+        <div class="section-header">
+          <span class="step-tag">Lección 6 · Tu progreso</span>
+          <h2>Checklist para publicar tu primer proyecto</h2>
+          <p>
+            Marca cada paso conforme lo completes. Tu avance se guarda automáticamente en tu navegador
+            (usando <code>localStorage</code>) aunque recargues la página.
+          </p>
+        </div>
+
+        <div class="checklist-card">
+          <!-- Barra de progreso visual -->
+          <div class="progress-header">
+            <strong id="progress-label">Progreso: 0 de 6 pasos completados (0%)</strong>
+            <button type="button" id="reset-checklist-btn" class="btn-link">Reiniciar lista</button>
+          </div>
+          <div class="progress-track" role="progressbar" id="progress-bar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+            <div class="progress-fill" id="progress-fill"></div>
+          </div>
+
+          <!-- Lista de pasos -->
+          <ul class="checklist-items" id="checklist-items">
+            <li>
+              <label>
+                <input type="checkbox" data-check-id="step-1">
+                <span><strong>1. Cuenta gratis en GitHub:</strong> Crea tu cuenta en <code>github.com</code> (sin tarjeta de crédito).</span>
+              </label>
+            </li>
+            <li>
+              <label>
+                <input type="checkbox" data-check-id="step-2">
+                <span><strong>2. Instala Git:</strong> Descarga Git desde <code>git-scm.com</code> (o verifica con <code>git --version</code>).</span>
+              </label>
+            </li>
+            <li>
+              <label>
+                <input type="checkbox" data-check-id="step-3">
+                <span><strong>3. Revisa tus archivos:</strong> Confirma que <code>index.html</code>, <code>styles.css</code> y <code>app.js</code> están en la carpeta raíz.</span>
+              </label>
+            </li>
+            <li>
+              <label>
+                <input type="checkbox" data-check-id="step-4">
+                <span><strong>4. Ejecuta tu script de deploy:</strong> Corre <code>deploy.bat</code>, <code>deploy.ps1</code> o <code>deploy.sh</code> para subir tu código a GitHub.</span>
+              </label>
+            </li>
+            <li>
+              <label>
+                <input type="checkbox" data-check-id="step-5">
+                <span><strong>5. Activa GitHub Pages:</strong> En tu repo ve a <em>Settings → Pages → Branch: main → Save</em> y espera ~1 minuto.</span>
+              </label>
+            </li>
+            <li>
+              <label>
+                <input type="checkbox" data-check-id="step-6">
+                <span><strong>6. ¡Verifica y comparte tu URL!</strong> Abre tu dirección <code>https://usuario.github.io/repo/</code> en tu celular y envíala a un amigo.</span>
+              </label>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- 8. SECCIÓN: MINI QUIZ PEDAGÓGICO -->
+    <section id="quiz" class="section">
+      <div class="container">
+        <div class="section-header">
+          <span class="step-tag">Lección 7 · Ponte a prueba</span>
+          <h2>Comprueba lo que aprendiste (3 preguntas rápidas)</h2>
+          <p>Selecciona una respuesta en cada tarjeta para recibir retroalimentación inmediata.</p>
+        </div>
+
+        <div class="quiz-grid" id="quiz-container">
+          <!-- Pregunta 1 -->
+          <article class="quiz-card" data-correct="b">
+            <h3>1. ¿Cómo debe llamarse el archivo HTML principal para que el servidor lo abra automáticamente?</h3>
+            <div class="quiz-options">
+              <button type="button" class="quiz-opt" data-choice="a">pagina_principal.html</button>
+              <button type="button" class="quiz-opt" data-choice="b">index.html</button>
+              <button type="button" class="quiz-opt" data-choice="c">deploy.html</button>
+            </div>
+            <p class="quiz-feedback" aria-live="polite"></p>
+          </article>
+
+          <!-- Pregunta 2 -->
+          <article class="quiz-card" data-correct="c">
+            <h3>2. Si compartes el enlace <code>file:///C:/Users/Ana/web/index.html</code> por WhatsApp, ¿qué pasa?</h3>
+            <div class="quiz-options">
+              <button type="button" class="quiz-opt" data-choice="a">Todos pueden ver tu página gratis</button>
+              <button type="button" class="quiz-opt" data-choice="b">Se sube automáticamente a Google</button>
+              <button type="button" class="quiz-opt" data-choice="c">Nadie podrá abrirlo porque apunta a tu disco local</button>
+            </div>
+            <p class="quiz-feedback" aria-live="polite"></p>
+          </article>
+
+          <!-- Pregunta 3 -->
+          <article class="quiz-card" data-correct="a">
+            <h3>3. ¿Qué ventaja te da usar GitHub Pages, Netlify o Cloudflare Pages para esta web?</h3>
+            <div class="quiz-options">
+              <button type="button" class="quiz-opt" data-choice="a">Hosting gratuito 24/7 con URL pública y candado HTTPS</button>
+              <button type="button" class="quiz-opt" data-choice="b">Tienes que dejar tu computadora encendida toda la noche</button>
+              <button type="button" class="quiz-opt" data-choice="c">Solo funciona en computadoras con Windows</button>
+            </div>
+            <p class="quiz-feedback" aria-live="polite"></p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 9. SECCIÓN: PREGUNTAS FRECUENTES (USA <details> NATIVO DE HTML5) -->
+    <section id="faq" class="section section-alt">
+      <div class="container">
+        <div class="section-header">
+          <span class="step-tag">Ayuda rápida</span>
+          <h2>Preguntas frecuentes y errores típicos de novatos</h2>
+          <p>Haz clic en cada pregunta para desplegar la solución (hecho con la etiqueta nativa <code>&lt;details&gt;</code>, sin librerías externas).</p>
+        </div>
+
+        <div class="faq-list">
+          <details class="faq-item">
+            <summary>Me sale "Error 404 — There isn't a GitHub Pages site here". ¿Qué hago?</summary>
+            <div class="faq-body">
+              <p>Las 3 causas más comunes son:</p>
+              <ol>
+                <li>GitHub Pages tarda entre <strong>1 y 3 minutos</strong> la primera vez en publicar. Recarga en un momento.</li>
+                <li>Tu archivo principal no se llama exactamente <code>index.html</code> (en minúsculas) en la carpeta raíz.</li>
+                <li>Tu repositorio es <strong>Privado</strong> (en la cuenta gratuita de GitHub, los sitios de Pages deben ser <strong>Públicos</strong>).</li>
+              </ol>
+            </div>
+          </details>
+
+          <details class="faq-item">
+            <summary>Hice cambios y los subí, pero sigo viendo la versión vieja en el navegador.</summary>
+            <div class="faq-body">
+              <p>
+                Eso se llama <strong>caché del navegador</strong>: tu navegador guarda una copia temporal para cargar más rápido.
+                Haz una recarga forzada con <code>Ctrl + Shift + R</code> (en Windows/Linux) o <code>Cmd + Shift + R</code> (en Mac),
+                o abre tu URL en una <strong>ventana de incógnito</strong>.
+              </p>
+            </div>
+          </details>
+
+          <details class="faq-item">
+            <summary>¿Necesito saber programar mucho para usar Netlify Drop?</summary>
+            <div class="faq-body">
+              <p>
+                ¡No! Si todavía no quieres usar Git ni terminal, entra a <code>app.netlify.com/drop</code>, crea una cuenta gratis
+                y simplemente <strong>arrastra la carpeta completa de este proyecto</strong> dentro del recuadro. En 30 segundos te dará
+                una URL pública lista para compartir. Revisa más detalles en <code>GUIA-DEPLOY.md</code>.
+              </p>
+            </div>
+          </details>
+
+          <details class="faq-item">
+            <summary>¿Dónde puedo leer la guía completa paso a paso con capturas de comandos?</summary>
+            <div class="faq-body">
+              <p>
+                Abre el archivo <code>GUIA-DEPLOY.md</code> en la raíz de este proyecto. Ahí encontrarás instrucciones detalladas para
+                Windows (<code>.bat</code> y <code>.ps1</code>), Linux/macOS (<code>.sh</code>), solución de errores y buenas prácticas.
+              </p>
+            </div>
+          </details>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- =========================================================================
+       PIE DE PÁGINA (<footer>)
+       ========================================================================= -->
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p>
+        <strong>DeployGratis.edu</strong> — Proyecto educativo de código abierto con HTML, CSS y JavaScript puro (sin dependencias).
+      </p>
+      <p class="footer-meta">
+        Explora el código fuente de <code>index.html</code>, <code>styles.css</code> y <code>app.js</code>: cada bloque está comentado para aprender.
+      </p>
+    </div>
+  </footer>
+</body>
+</html>
